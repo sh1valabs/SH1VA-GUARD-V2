@@ -1,0 +1,5 @@
+backups/
+backups-public/
+.DS_Store
+
+public/*.backup-*

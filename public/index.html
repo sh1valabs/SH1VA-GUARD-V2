@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="SH1VA GUARD — Advanced Discord security and management.">
+  <title>SH1VA GUARD — Discord Protection</title>
+  <link rel="stylesheet" href="/loader.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<svg class="liquid-glass-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <filter id="liquid-distortion" x="-20%" y="-20%" width="140%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.025" numOctaves="2" seed="8" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<div class="sg-hud-bg" aria-hidden="true">
+  <span class="sg-glyph glyph-a">♫</span>
+  <span class="sg-glyph glyph-b">𖹭</span>
+  <span class="sg-glyph glyph-c">☄</span>
+  <span class="sg-glyph glyph-d">✦</span>
+  <span class="sg-glyph glyph-e">⌁</span>
+  <span class="sg-glyph glyph-f">⊹</span>
+  <span class="sg-glyph glyph-g">⟡</span>
+  <span class="sg-glyph glyph-h">⁕</span>
+  <span class="sg-glyph glyph-i">〰</span>
+  <span class="sg-glyph glyph-j">+</span>
+  <span class="sg-glyph glyph-k">×</span>
+  <span class="sg-glyph glyph-l">⋆</span>
+
+  <span class="sg-spark spark-a"></span>
+  <span class="sg-spark spark-b"></span>
+  <span class="sg-spark spark-c"></span>
+  <span class="sg-spark spark-d"></span>
+  <span class="sg-spark spark-e"></span>
+  <span class="sg-spark spark-f"></span>
+
+  <span class="sg-trail trail-a"></span>
+  <span class="sg-trail trail-b"></span>
+  <span class="sg-trail trail-c"></span>
+
+  <span class="sg-scan scan-a"></span>
+  <span class="sg-scan scan-b"></span>
+<span class="sg-energy energy-two"></span>
+<span class="sg-energy energy-four"></span>
+<span class="sg-clash clash-two"></span>
+<span class="sg-glitch glitch-two"></span>
+
+
+  <span class="sg-micro micro-a">SYS / 07</span>
+  <span class="sg-micro micro-b">SIGNAL TRACE</span>
+  <span class="sg-micro micro-c">SH1VA LABS</span>
+  <span class="sg-ember ember-1"></span>
+  <span class="sg-ember ember-2"></span>
+  <span class="sg-ember ember-3"></span>
+  <span class="sg-ember ember-4"></span>
+  <span class="sg-ember ember-5"></span>
+  <span class="sg-ember ember-6"></span>
+  <span class="sg-ember ember-7"></span>
+  <span class="sg-ember ember-8"></span>
+  <span class="sg-ember ember-9"></span>
+  <span class="sg-ember ember-10"></span>
+  <span class="sg-ember ember-11"></span>
+  <span class="sg-ember ember-12"></span>
+  <span class="sg-ember ember-13"></span>
+  <span class="sg-ember ember-14"></span>
+  <span class="sg-ember ember-15"></span>
+  <span class="sg-ember ember-16"></span>
+  <span class="sg-ember ember-17"></span>
+  <span class="sg-ember ember-18"></span>
+</div>
+<!-- SH1VA_LOADING_SCREEN -->
+<div class="sg-loader sg-loader-active" id="sgLoader" aria-hidden="false">
+  <div class="sg-loader-grid"></div>
+  <div class="sg-loader-content">
+
+    <div class="sg-loader-topline">
+      <span class="sg-loader-dot"></span>
+      <span>SH1VA SECURITY NETWORK</span>
+      <span class="sg-loader-version">SYS / 01</span>
+    </div>
+
+    <div class="sg-loader-emblem">
+      <span class="sg-loader-ring sg-ring-one"></span>
+      <span class="sg-loader-ring sg-ring-two"></span>
+      <span class="sg-loader-ring sg-ring-three"></span>
+      <span class="sg-loader-scan"></span>
+      <div class="sg-loader-core">S</div>
+    </div>
+
+    <div class="sg-loader-brand">SH1VA <span>GUARD</span></div>
+    <div class="sg-loader-caption">ADVANCED PROTECTION SYSTEM</div>
+
+    <div class="sg-loader-status-row">
+      <span id="sgLoaderStatus">INITIALIZING SYSTEM</span>
+      <span class="sg-loader-live">● LIVE</span>
+    </div>
+
+    <div class="sg-loader-track">
+      <span></span>
+    </div>
+
+    <div class="sg-loader-footer">
+      <span>SECURE ENVIRONMENT</span>
+      <span>PLEASE WAIT</span>
+    </div>
+
+  </div>
+</div>
+
+
+<header class="site-header">
+  <div class="brand-cluster">
+    <button class="brand-mark-toggle menu-toggle" id="menuToggle" type="button"
+            aria-label="Open navigation" aria-expanded="false"
+            aria-controls="siteMenu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <a class="brand" href="#overview" aria-label="SH1VA GUARD Home">
+      <span>H1VA <b>GUARD</b></span>
+    </a>
+    <button class="sg-search-trigger" id="sgSearchTrigger" type="button"
+            aria-label="Search website sections" title="Search sections">
+      <span aria-hidden="true">⌕</span>
+      <span>SEARCH</span>
+    </button>
+  </div>
+</header>
+
+<div class="menu-backdrop" id="menuBackdrop"></div>
+<aside class="site-menu" id="siteMenu" aria-hidden="true">
+  <div class="menu-heading">SYSTEM NAVIGATION</div>
+  <a href="#overview" data-nav-link>Overview</a>
+  
+  <a href="#security" data-nav-link>Security</a>
+  <a href="#moderation" data-nav-link>Moderation</a>
+  <a href="#antiraid" data-nav-link>Anti-Raid</a>
+  <a href="#activity-logs" data-nav-link>Activity Logs</a>
+  <a href="https://discord.gg/H7YxcvMMJ9" target="_blank" rel="noopener noreferrer">Official Discord ↗</a>
+  <a href="/add-app.html">Add App ＋</a>
+</aside>
+
+<main>
+  <section class="showcase">
+    <div class="sg-loader-emblem showcase-reactor" role="img" aria-label="SH1VA GUARD System Core">
+      <span class="sg-loader-ring sg-ring-one"></span>
+      <span class="sg-loader-ring sg-ring-two"></span>
+      <span class="sg-loader-ring sg-ring-three"></span>
+      <span class="sg-loader-scan"></span>
+      <div class="sg-loader-core">S</div>
+    </div>
+    <div class="showcase-name">SH1VA <span>GUARD</span></div>
+    <p class="showcase-caption">BUILT FOR COMMUNITIES · POWERED BY SH1VA LABS</p>
+
+    <div class="ticker ticker-forward">
+      <div class="ticker-track">
+        <a href="#security" data-nav-link>SECURITY</a><i>✦</i>
+        <a href="#moderation" data-nav-link>MODERATION</a><i>✦</i>
+        <a href="#antiraid" data-nav-link>ANTI-RAID</a><i>✦</i>
+        <a href="#activity-logs" data-nav-link>ACTIVITY LOGS</a><i>✦</i>
+        <a href="#security" data-nav-link>SECURITY</a><i>✦</i>
+        <a href="#moderation" data-nav-link>MODERATION</a><i>✦</i>
+        <a href="#antiraid" data-nav-link>ANTI-RAID</a><i>✦</i>
+        <a href="#activity-logs" data-nav-link>ACTIVITY LOGS</a><i>✦</i>
+      </div>
+    </div>
+
+    <div class="ticker ticker-reverse">
+      <div class="ticker-track">
+        <a href="#activity-logs" data-nav-link>ACTIVITY LOGS</a><i>✦</i>
+        <a href="#antiraid" data-nav-link>ANTI-RAID</a><i>✦</i>
+        <a href="#moderation" data-nav-link>MODERATION</a><i>✦</i>
+        <a href="#security" data-nav-link>SECURITY</a><i>✦</i>
+        <a href="#activity-logs" data-nav-link>ACTIVITY LOGS</a><i>✦</i>
+        <a href="#antiraid" data-nav-link>ANTI-RAID</a><i>✦</i>
+        <a href="#moderation" data-nav-link>MODERATION</a><i>✦</i>
+        <a href="#security" data-nav-link>SECURITY</a><i>✦</i>
+      </div>
+    </div>
+
+  </section>
+
+
+  <section class="page-view hero overview-page" id="overview" data-page="overview">
+
+  <div class="overview-hero">
+    <div class="eyebrow"><span></span> SH1VA GUARD / COMMUNITY COMMAND SYSTEM</div>
+
+    <h1>ONE COMMAND CENTER.<br><span>A STRONGER COMMUNITY.</span></h1>
+
+    <p class="overview-lead">
+      Your Discord server deserves more than a collection of disconnected bots.
+      SH1VA GUARD brings essential community management, moderation,
+      progression and server utilities together in one unified system.
+    </p>
+
+    <div class="hero-actions" id="invite">
+      <a class="button button-primary" href="https://discord.gg/H7YxcvMMJ9" target="_blank" rel="noopener noreferrer">Official Discord <span>↗</span></a>
+      <a class="button button-secondary" href="/add-app.html">Add App <span>＋</span></a>
+      <a class="button button-secondary" href="#moderation">Explore Capabilities <span>→</span></a>
+    </div>
+
+    <div class="overview-signature">
+      <span class="signature-line"></span>
+      BUILT FOR COMMUNITIES · POWERED BY SH1VA LABS
+    </div>
+  </div>
+
+  <div class="overview-intro">
+    <div class="overview-intro-copy">
+      <div class="eyebrow">01 / THE SYSTEM</div>
+      <h2>Everything your community needs.<br><span>One unified experience.</span></h2>
+      <p>
+        SH1VA GUARD is a multi-purpose Discord community management system
+        developed by SH1VA LABS. Its purpose is simple: bring the essential
+        tools of running a Discord community into one organized place.
+        Instead of depending on multiple disconnected bots for everyday
+        tasks, server owners and moderators get a unified set of commands
+        designed around their community.
+      </p>
+      <p>
+        <strong>Moderation is at the heart of the system.</strong>
+        Moderators can warn members, review warning history, clear warnings
+        and take actions such as timeout, kick and ban. Permission checks
+        and role-hierarchy checks help keep these actions within the
+        authority of the person using them. Moderation records are also
+        stored for later reference.
+      </p>
+      <p>
+        Beyond moderation, SH1VA GUARD brings a community Credits economy
+        with balance, payments, daily and weekly rewards, work commands
+        and leaderboards. Its XP and leveling system adds progression
+        through configurable XP channels, member ranks and server
+        leaderboards—giving communities more ways to recognize activity.
+      </p>
+      <p>
+        Practical server utilities complete the experience, including
+        member and server information, role and channel details, polls
+        and reminders. Each part has its own purpose, but everything
+        belongs to the same SH1VA GUARD ecosystem.
+      </p>
+      <p>
+        <strong>More than a collection of commands, SH1VA GUARD is an
+        evolving project.</strong> The long-term vision is to make community
+        management clearer, more structured and easier to expand as a
+        server grows. New protection and management capabilities remain
+        part of that ongoing development—not features we claim are already
+        active.
+      </p>
+    </div>
+
+    <div class="overview-system-panel">
+      <div class="system-panel-top">
+        <span>SH1VA / CORE</span>
+        <span class="system-panel-indicator">SYSTEM OVERVIEW</span>
+      </div>
+      <div class="system-panel-center">
+        <div class="system-orbit"><span>S</span></div>
+        <h3>ONE SYSTEM.</h3>
+        <p>BUILT TO BRING YOUR COMMUNITY TOGETHER.</p>
+      </div>
+      <div class="system-panel-bottom">
+        <span>MODERATION</span>
+        <span>PROGRESSION</span>
+        <span>UTILITIES</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="overview-capabilities">
+    <div class="eyebrow">02 / CORE CAPABILITIES</div>
+    <h2>Powerful tools.<br><span>Practical by design.</span></h2>
+    <p class="overview-section-lead">
+      A closer look at the tools currently available through SH1VA GUARD.
+    </p>
+
+    <div class="capability-grid">
+      <article class="capability-card">
+        <span>01 / MODERATION</span>
+        <h3>Keep things in order.</h3>
+        <p>
+          Manage member-related issues with warning history, timeouts,
+          kicks and bans. Built-in permission and role-hierarchy checks
+          help keep moderation actions controlled.
+        </p>
+        <a href="#moderation">EXPLORE MODERATION →</a>
+      </article>
+
+      <article class="capability-card">
+        <span>02 / COMMUNITY ECONOMY</span>
+        <h3>Give participation value.</h3>
+        <p>
+          A community economy with Credits, payments, daily and weekly
+          rewards, work commands and leaderboard features.
+        </p>
+        <a href="#overview">COMMUNITY TOOLS / 02</a>
+      </article>
+
+      <article class="capability-card">
+        <span>03 / XP & PROGRESSION</span>
+        <h3>Make progress visible.</h3>
+        <p>
+          XP management, levels, rank commands, configurable XP channels
+          and leaderboards to support community engagement.
+        </p>
+        <a href="#overview">PROGRESSION / 03</a>
+      </article>
+
+      <article class="capability-card">
+        <span>04 / SERVER UTILITIES</span>
+        <h3>Everyday tools. One place.</h3>
+        <p>
+          Access member and server information, polls, reminders,
+          role and channel details, and other useful commands.
+        </p>
+        <a href="#overview">SERVER TOOLS / 04</a>
+      </article>
+    </div>
+  </div>
+
+  <div class="overview-roadmap">
+    <div>
+      <div class="eyebrow">03 / THE ROAD AHEAD</div>
+      <h2>Built today.<br><span>Always evolving.</span></h2>
+      <p>
+        SH1VA GUARD is an evolving project. More security systems,
+        protection capabilities and management improvements are planned.
+        New capabilities will be introduced as they are developed and tested.
+      </p>
+    </div>
+    <div class="roadmap-stamp">
+      <span>SH1VA</span>
+      <strong>MORE</strong>
+      <strong>COMING.</strong>
+      <small>THE NEXT PHASE STARTS HERE.</small>
+    </div>
+  </div>
+
+  <section class="overview-support" id="overview-support">
+    <div class="eyebrow">04 / STAY CONNECTED</div>
+    <h2>Need help?<br><span>We’re here for you.</span></h2>
+    <p>Questions, feedback or ideas for SH1VA GUARD? Reach out to SH1VA LABS.</p>
+    <div class="overview-support-grid">
+      <article class="support-card">
+        <span>EMAIL SUPPORT</span>
+        <h3>Talk to our team.</h3>
+        <p>Send questions, report issues or share feedback.</p>
+        <a class="support-action" href="mailto:sh1valabs.official@gmail.com">EMAIL SH1VA LABS ↗</a>
+      </article>
+
+    </div>
+  </section>
+
+
+  <div class="overview-footer-line">
+    SH1VA LABS <span>·</span> DESIGNED FOR COMMUNITIES <span>·</span> BUILT WITH PURPOSE
+  </div>
+
+</section>
+
+<section class="page-view feature-page" id="security" data-page="security" hidden>
+    <div class="eyebrow">01 / SECURITY SYSTEM</div>
+    <h2>Server <span>Security.</span></h2>
+    <p>SH1VA GUARD includes a trusted-user checking foundation and configurable security settings stored per server.</p>
+    <div class="capability-card">
+      <span>TRUST MANAGEMENT</span>
+      <h3>Trusted User Checks</h3>
+      <p>The guard module can check whether a user is registered as trusted.</p>
+    </div>
+    <p class="page-note">Additional automated protection features are still under development.</p>
+  </section>
+
+  <section class="page-view feature-page" id="moderation" data-page="moderation" hidden>
+    <div class="eyebrow">02 / MODERATION</div>
+    <h2>Community <span>Moderation.</span></h2>
+    <p>Essential moderation commands with permission checks and role hierarchy safeguards.</p>
+    <div class="capability-grid">
+      <article class="capability-card"><span>/WARN</span><h3>Issue Warnings</h3><p>Record a warning with a reason for a member.</p></article>
+      <article class="capability-card"><span>/WARNINGS</span><h3>Warning History</h3><p>View a member's recent warning records.</p></article>
+      <article class="capability-card"><span>/CLEARWARNINGS</span><h3>Clear Warnings</h3><p>Remove a member's stored warnings.</p></article>
+      <article class="capability-card"><span>/TIMEOUT</span><h3>Timeout</h3><p>Apply a temporary member timeout.</p></article>
+      <article class="capability-card"><span>/KICK</span><h3>Kick Members</h3><p>Remove a member from the server.</p></article>
+      <article class="capability-card"><span>/BAN</span><h3>Ban Members</h3><p>Ban a member from the server.</p></article>
+    </div>
+  </section>
+
+  <section class="page-view feature-page" id="antiraid" data-page="antiraid" hidden>
+    <div class="eyebrow">03 / PROTECTION</div>
+    <h2>Anti-<span>Raid.</span></h2>
+    <p>Advanced raid protection is part of the SH1VA GUARD development roadmap.</p>
+    <div class="coming-soon">
+      <span class="eyebrow">STATUS / IN DEVELOPMENT</span>
+      <h2>Coming <span>Soon.</span></h2>
+      <p>Automated raid detection and response are not currently confirmed as active features.</p>
+    </div>
+  </section>
+
+  <section class="page-view feature-page" id="activity-logs" data-page="activity-logs" hidden>
+    <div class="eyebrow">04 / VISIBILITY</div>
+    <h2>Activity <span>Logs.</span></h2>
+    <p>The guard module records moderation actions in its local database, including warnings, timeouts, kicks, bans and warning clear operations.</p>
+    <div class="capability-card">
+      <span>DATABASE RECORDS</span>
+      <h3>Moderation Activity</h3>
+      <p>Action details, related user IDs and timestamps are stored for record keeping.</p>
+    </div>
+    <p class="page-note">A live web-based log viewer is not currently available.</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a class="footer-logo" href="#overview">
+        <span class="footer-logo-mark">S.</span>
+        <span>SH1VA <b>GUARD</b></span>
+      </a>
+      <p>Intelligent tools for safer, stronger Discord communities.</p>
+      <div class="footer-socials">
+        <a href="https://discord.gg/H7YxcvMMJ9" target="_blank" rel="noopener noreferrer" aria-label="Official Discord">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19.7 5.4a18 18 0 0 0-4.4-1.4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.4C1.5 9.5.7 13.5 1.1 17.5a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.4 0l.5.4-1.9.9 1.2 2a18 18 0 0 0 5.4-2.7c.5-4.7-.8-8.7-3.2-12.1ZM8.8 14.8c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
+        </a>
+        <a href="mailto:sh1valabs.official@gmail.com" aria-label="Email SH1VA LABS">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 5h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm9 8L3 7v2l9 6 9-6V7l-9 6Z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-column">
+      <h3>ABOUT</h3>
+      <a href="#overview">About SH1VA</a>
+      <a href="#security">Our Mission</a>
+      <a href="#moderation">Capabilities</a>
+    </div>
+    <div class="footer-column">
+      <h3>EXPLORE</h3>
+      <a href="#security">Security</a>
+      <a href="#moderation">Moderation</a>
+      <a href="#antiraid">Protection</a>
+      <a href="#activity-logs">Activity Logs</a>
+    </div>
+    <div class="footer-column">
+      <h3>CONNECT</h3>
+      <a href="https://discord.gg/H7YxcvMMJ9" target="_blank" rel="noopener noreferrer">Official Discord ↗</a>
+      <a href="/add-app.html">Add SH1VA GUARD ↗</a>
+      <a href="mailto:sh1valabs.official@gmail.com">Contact Us ↗</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 SH1VA LABS. ALL RIGHTS RESERVED.</span>
+    <span>DESIGNED FOR COMMUNITIES · BUILT WITH PURPOSE</span>
+  </div>
+</footer>
+
+<script src="/search.js" defer></script>
+<script src="/liquid-glass.js" defer></script>
+<script src="/menu.js" defer></script>
+<script src="/navigation.js" defer></script>
+<script src="/loader.js?v=20261222"></script>
+</body>
+</html>
